@@ -82,20 +82,21 @@ document.addEventListener('DOMContentLoaded', function() {
             
             switch(buttonText) {
                 case 'Download Resume':
-                    alert('Resume download would be triggered here. Please add your actual resume link.');
+                    // Download actual CV PDF from root
+                    window.open('Varun_Gupta_CV.pdf', '_blank');
                     break;
                 case 'Get In Touch':
                 case 'Send Message':
-                    window.location.href = 'mailto:alex.johnson@email.com?subject=Professional Inquiry';
+                    window.location.href = 'mailto:thevarungupta5@gmail.com?subject=Professional Inquiry from Website';
                     break;
                 case 'Book a Call':
-                    alert('Calendar booking system would be integrated here.');
+                    window.location.href = 'mailto:thevarungupta5@gmail.com?subject=Book a 30-minute call';
                     break;
                 case 'Start Discussion':
-                    window.location.href = 'mailto:alex.johnson@email.com?subject=Project Discussion';
+                    window.location.href = 'mailto:thevarungupta5@gmail.com?subject=Project Discussion';
                     break;
                 case 'View Portfolio':
-                    alert('Portfolio page would be linked here.');
+                    window.open('https://github.com/thevarungupta1', '_blank');
                     break;
                 default:
                     console.log('Button clicked:', buttonText);
@@ -151,7 +152,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     // Typing animation for hero text (optional enhancement)
-    function typeWriter(element, text, speed = 100) {
+    function typeWriter(element, text, speed = 100, onComplete) {
         let i = 0;
         element.innerHTML = '';
         
@@ -160,6 +161,8 @@ document.addEventListener('DOMContentLoaded', function() {
                 element.innerHTML += text.charAt(i);
                 i++;
                 setTimeout(type, speed);
+            } else if (typeof onComplete === 'function') {
+                onComplete();
             }
         }
         
@@ -179,6 +182,29 @@ document.addEventListener('DOMContentLoaded', function() {
                     el.classList.add('animate');
                 }, index * 100);
             });
+
+            // Typing effect cycling multiple subtitle phrases
+            const subtitleEl = document.querySelector('.hero-header .subtitle');
+            if (subtitleEl) {
+                const phrases = [
+                    'Designing AI / ML Solutions',
+                    'Designing & leading cloud-native platforms',
+                    'Microservice for Enterprise'
+                ];
+                let currentIndex = 0;
+
+                function cycleSubtitles() {
+                    const phrase = phrases[currentIndex];
+                    typeWriter(subtitleEl, phrase, 70, () => {
+                        setTimeout(() => {
+                            currentIndex = (currentIndex + 1) % phrases.length;
+                            cycleSubtitles();
+                        }, 1500);
+                    });
+                }
+
+                cycleSubtitles();
+            }
         }, 500);
     });
 
@@ -217,5 +243,5 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
-    console.log('Alex Johnson Portfolio - Initialized Successfully!');
+    console.log('Varun Gupta Portfolio - Initialized Successfully!');
 });
